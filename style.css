@@ -197,6 +197,7 @@ body {
 
 .popup-content h2 {
     font-size: 30px;
+    font-family: "Playfair Display", serif;
     margin: 15px 0 25px 0;
     font-weight: 900;
     -webkit-text-stroke: 1px #0A0A0A;
