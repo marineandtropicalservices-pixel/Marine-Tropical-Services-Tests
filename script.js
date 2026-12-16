@@ -321,8 +321,11 @@ if (slider && track && track.querySelector('.reef-slide')) {
     let animationFrame = null;
     let lastFrameTime = null;
     let isHovered = false;
+    let isTapPaused = false;
+    let tapPauseTimeout = null;
 
     const AUTO_SPEED = 35;
+    const TAP_PAUSE_DURATION = 20000;
 
     function getSlideStride(slide) {
         const slideStyle = getComputedStyle(slide);
@@ -345,7 +348,7 @@ if (slider && track && track.querySelector('.reef-slide')) {
     }
 
     function startAutoSlide() {
-        if (animationFrame !== null || isHovered || getSlideStride(track.firstElementChild) <= 0) return;
+        if (animationFrame !== null || isHovered || isTapPaused || getSlideStride(track.firstElementChild) <= 0) return;
 
         function animate(timestamp) {
             if (lastFrameTime !== null) {
@@ -362,6 +365,20 @@ if (slider && track && track.querySelector('.reef-slide')) {
 
         animationFrame = requestAnimationFrame(animate);
     }
+
+    slider.addEventListener('click', () => {
+        if (!window.matchMedia('(pointer: coarse)').matches) return;
+
+        isHovered = false;
+        isTapPaused = true;
+        stopAutoSlide();
+        clearTimeout(tapPauseTimeout);
+        tapPauseTimeout = setTimeout(() => {
+            isTapPaused = false;
+            tapPauseTimeout = null;
+            startAutoSlide();
+        }, TAP_PAUSE_DURATION);
+    });
 
     slider.addEventListener('mouseenter', () => {
         isHovered = true;
