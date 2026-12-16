@@ -197,7 +197,6 @@ body {
 
 .popup-content h2 {
     font-size: 30px;
-    font-family: "Playfair Display", serif;
     margin: 15px 0 25px 0;
     font-weight: 900;
     -webkit-text-stroke: 1px #0A0A0A;
@@ -1583,22 +1582,26 @@ color: var(--text-colour);
 
 /* Footer Styles */
 .footer {
-    background-color: #d8d8d8;
+    background-color: var(--primary);
     padding: clamp(32px, 5vw, 50px) var(--section-inline-padding);
     text-align: center;
 }
 
 .payments p {
-    color: var(--text-colour);
+    color: var(--pure-white);
     font-size: 15px;
 }
 
 .payments i {
-    color: var(--social-icons);
+    color: var(--pure-white);
     font-size: 30px;
     transition: 0.3s ease;
     padding: 5px;
     margin-top: 10px;
+}
+
+.payments i:hover {
+    scale: 1.1;
 }
 
 .footer hr {
@@ -1607,12 +1610,24 @@ color: var(--text-colour);
     width: 50%;
     min-width: 255px;
     margin: 15px auto;
-    background: rgba(46, 83, 139, 0.486);
+    background: rgba(221, 234, 255, 0.486);
 }
 
 .footer p {
-    color: var(--text-colour);
+    color: var(--pure-white);
     font-size: 15px;
+}
+
+.reef-text {
+    margin-bottom: 15px;
+}
+
+.reef-text a {
+    color: var(--secondary);
+}
+
+.reef-text a:hover {
+    color: var(--social-icons-hover);
 }
 
 @media (max-width: 480px) {
