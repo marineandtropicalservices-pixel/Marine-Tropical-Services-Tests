@@ -1128,7 +1128,7 @@ body {
 }
 
 .reef-main p {
-    max-width: 1000px;
+    max-width: 1060px;
     margin: 0 auto clamp(28px, 5vw, 55px);
     font-size: clamp(0.95rem, 1.5vw, 1.1rem);
     line-height: 1.6;
@@ -1192,6 +1192,7 @@ body {
 
     .reef-main p {
         margin-bottom: 32px;
+        font-size: 1.05rem;
     }
 
     .reef-main h2 {
